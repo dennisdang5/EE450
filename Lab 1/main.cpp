@@ -13,23 +13,24 @@ int main() {
     vector<string> rows;
     string currentRow;
 
-    // Read in file
+    // read in file
     ifstream file("graph.csv");
     getline(file, data);
     file.close();
 
-    // Split the data based on delimators such as space or semicolon
+    // split the data based on delimators such as space or semicolon
     currentRow = "";
-    for (char c: data) {
-        // If we hit a delim
+    for (int i = 0; i < data.length(); ++i) {
+        char c = data[i];
+        // if we hit a delim
         if (c == ';' || c == ' ') {
             if (!currentRow.empty()) {
-                rows.push_back(currentRow); // Add the current row to rows
+                rows.push_back(currentRow); // add the current row to rows
             }
             currentRow = "";
         }
         else {
-            currentRow += c; // Add character to the row
+            currentRow += c; // add character to the row
         }
     }
     if (!currentRow.empty()) {
@@ -38,7 +39,7 @@ int main() {
 
     int number_of_rows = rows.size();
 
-    // Parse rows and map edge cost for nodes and store in a dictionary
+    // parse rows and map edge cost for nodes and store in a dictionary
     map<char, map<char, int>> graph;
     for (int i = 0; i < number_of_rows; ++i) {
         char from = 'A' + i; // convert index to letter
@@ -67,10 +68,10 @@ int main() {
         }
     }
 
-    // Our version of dijkstras
-    map<char, int> distance; // distance from A to each node
-    map<char, char> previous; // previous node on the best path
-    map<char, bool> visited;  // nodes that are finalized
+    // my version of dijkstras
+    map<char, int> distance;
+    map<char, char> previous;
+    map<char, bool> visited;
     string spanning_tree = "";
 
     // initalize every node to infinite
@@ -123,7 +124,7 @@ int main() {
         }
     }
 
-    // Output table printed to console and .txt
+    // output table printed to console and .txt
     ofstream outFile("output.txt");
     cout << "Initial Distance Table:" << endl;
     outFile << "Initial Distance Table:" << endl;
@@ -144,7 +145,7 @@ int main() {
         cout << endl;
         outFile << endl;
     }
-    // Output results printed to console and .txt
+    // output results printed to console and .txt
     cout << "Dijkstra Results:" << endl;
     outFile << "Dijkstra Results:" << endl;
     cout << "Spanning Tree: " << spanning_tree << endl;
