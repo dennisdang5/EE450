@@ -86,7 +86,7 @@ int main() {
 
     for (int i = 0; i < number_of_rows; ++i) {
         char next = '\0'; // holds the node we pick this iteration but initalized with null
-        // check if any nodes nearby have the cost of 9 == last digit of my id
+        // check if any unvisited node has a total cost of 9
         for (int j = 0; j < number_of_rows; ++j) {
             char node = 'A' + j;
             if (!visited[node] && distance[node] == 9) {
@@ -114,7 +114,7 @@ int main() {
         // relax neighbors
         for (int j = 0; j < number_of_rows; ++j) {
             char neighbor = 'A' + j;
-            if (!visited[neighbor] && graph[next].count(neighbor)) { // see if we visited already or not
+            if (!visited[neighbor] && graph[next].count(neighbor)) { // see if univisited and an edge exists
                 int cost = graph[next][neighbor]; // cost of edge of neighbor
                 if (distance[next] + cost < distance[neighbor]) {
                     distance[neighbor] = distance[next] + cost;
